@@ -4,9 +4,13 @@ from flask import Flask, render_template, request
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import text
 
+import os
+
 app = Flask(__name__)
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://admin:Clarusway_1@flask-mysql-db.cyd6yu6aew8v.us-east-1.rds.amazonaws.com/clarusway'
+# Read the database host from environment variable with a fallback to the placeholder
+db_host = os.getenv('MYSQL_DATABASE_HOST', 'flask-mysql-db.cyd6yu6aew8v.us-east-1.rds.amazonaws.com')
+app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://admin:Clarusway_1@{db_host}/clarusway'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
